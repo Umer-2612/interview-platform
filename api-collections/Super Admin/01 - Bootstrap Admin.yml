@@ -1,0 +1,31 @@
+info:
+  name: Bootstrap Admin
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/auth/bootstrap-admin"
+  auth: none
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        if (res.status === 201) {
+          bru.setVar("superAdminToken", res.body.data.token);
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Creates the platform's one super admin from the SUPER_ADMIN_* environment
+  variables core-api was started with. Dev-only, 403 in production, and 409
+  once a super admin already exists, so this only ever works the first time
+  against a fresh database.
+
+  If it 409s, run Login instead, using superAdminEmail and superAdminPassword.

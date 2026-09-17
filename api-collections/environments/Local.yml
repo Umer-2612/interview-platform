@@ -1,0 +1,67 @@
+name: Local
+variables:
+  - name: baseUrl
+    value: http://localhost:4000/api/v1
+    enabled: true
+    secret: false
+    description: core-api's address from platform/docker-compose.yml
+
+  - name: superAdminEmail
+    value: admin@example.com
+    enabled: true
+    secret: false
+    description: Must match SUPER_ADMIN_EMAIL in your local secrets vault
+
+  - name: superAdminPassword
+    value: changeme
+    enabled: true
+    secret: true
+    description: Must match SUPER_ADMIN_PASSWORD in your local secrets vault
+
+  - name: superAdminToken
+    value: ''
+    enabled: true
+    secret: true
+    description: Set automatically by Bootstrap Admin or Login, do not edit by hand
+
+  - name: companyName
+    value: Acme Test Co
+    enabled: true
+    secret: false
+    description: Company name the super admin uses when inviting a brand-new hiring manager
+
+  - name: hmEmail
+    value: jane@acme-test.co
+    enabled: true
+    secret: false
+    description: Email address for the hiring manager invited in the Super Admin flow
+
+  - name: hmPassword
+    value: correct-horse-battery
+    enabled: true
+    secret: true
+    description: Password the hiring manager sets when accepting their invite
+
+  - name: hmInviteToken
+    value: ''
+    enabled: true
+    secret: false
+    description: Set automatically by Super Admin > List Invitations, do not edit by hand
+
+  - name: hmInvitationId
+    value: ''
+    enabled: true
+    secret: false
+    description: Set automatically by Super Admin > List Invitations, do not edit by hand
+
+  - name: hmToken
+    value: ''
+    enabled: true
+    secret: true
+    description: Set automatically by Hiring Manager > Accept Invite or Login, do not edit by hand
+
+  - name: hmPeerEmail
+    value: peer@acme-test.co
+    enabled: true
+    secret: false
+    description: Email address the hiring manager invites into their own company

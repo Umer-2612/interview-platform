@@ -1,0 +1,28 @@
+info:
+  name: Resend Invitation
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{baseUrl}}/invitations/{{hmInvitationId}}/resend"
+  auth:
+    type: bearer
+    token: "{{superAdminToken}}"
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Issues a new token and expiry for the invite from step 04, and re-sends
+  the email. Run List Invitations again afterward if you need the refreshed
+  token, the old hmInviteToken stops working once this runs.

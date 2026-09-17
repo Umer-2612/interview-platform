@@ -1,0 +1,38 @@
+info:
+  name: List Invitations
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{baseUrl}}/invitations"
+  auth:
+    type: bearer
+    token: "{{superAdminToken}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        if (res.status === 200) {
+          const invite = res.body.data.find((i) => i.email === bru.getVar("hmEmail"));
+          if (invite) {
+            bru.setVar("hmInviteToken", invite.token);
+            bru.setVar("hmInvitationId", invite.id);
+          }
+        }
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  A super admin sees every company's invitations. Picks out the one sent to
+  hmEmail and saves its token and id for the rest of this flow, standing in
+  for the invite link a real hiring manager would get by email.

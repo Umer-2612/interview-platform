@@ -1,0 +1,27 @@
+info:
+  name: Logout
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{baseUrl}}/auth/logout"
+  auth:
+    type: bearer
+    token: "{{hmToken}}"
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Stateless JWT, this only matters for a browser client clearing its
+  cookie. Included here for completeness.
