@@ -5,8 +5,8 @@ Requests for testing core-api by hand, grouped by role.
 ## Prerequisites
 
 - The [Bruno](https://www.usebruno.com) desktop app.
-- core-api running locally. See the `platform` repo's README for that; the
-  default `baseUrl` below assumes `docker compose up` from there, exposing
+- core-api running locally. See the root README for that; the
+  default `baseUrl` below assumes `docker compose up` from the repo root, exposing
   core-api on `http://localhost:4000`.
 
 ## Opening this collection
@@ -61,4 +61,4 @@ Values ending up blank at first (`superAdminToken`, `hmInviteToken`,
 `hmInvitationId`, `hmToken`) get filled in automatically as you run the
 requests above, in order. `superAdminEmail` and `superAdminPassword` must
 match the `SUPER_ADMIN_EMAIL` and `SUPER_ADMIN_PASSWORD` core-api was
-started with, see the `secrets-vault` repo.
+started with, see the root `.env.example`.

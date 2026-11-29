@@ -37,31 +37,15 @@ managers, and a super admin cannot create jobs or upload candidates, only view t
 
 Full endpoint list and database schema: see `API.md`.
 
-## Prerequisites
-
-- `git`
-- `docker` and `docker compose`
-- [`age`](https://github.com/FiloSottile/age) and [`direnv`](https://direnv.net):
-  `brew install age direnv`
-
-Node.js is not required on your machine. Secrets are never stored in this repo: this repo's
-`.envrc` loads them automatically from a shared local cache populated by the `secrets-vault`
-repo, see that repo's README for how the cache gets there.
-
 ## Running this service
 
-This service is normally started as part of the whole project, see the `platform` repo's
-README for the one-command setup that runs every service together.
+Start the whole stack from the repo root with `docker compose up --build`, see the
+[root README](../../README.md#quickstart). Environment variables come from the root `.env`
+(template in `.env.example`). The API is available at `http://localhost:4000`, all routes
+under `/api/v1`.
 
-To run just this service on its own (assumes you've already run `secrets-vault`'s `setup.sh`
-at least once):
-
-```bash
-direnv allow            # once per clone, trusts this repo's .envrc
-docker compose up --build
-```
-
-The API is available at `http://localhost:4000`, all routes under `/api/v1`.
+`docker-compose.yml` in this folder starts only a Postgres container, for running the API
+outside Docker against a local database.
 
 To run it without Docker (requires Node.js 20+ installed locally):
 
@@ -73,8 +57,8 @@ npm run dev
 
 ## Applying schema changes
 
-`DATABASE_URL` points at Supabase's session pooler, not a true direct connection (see
-`secrets-vault`'s `vault.env.template` for why), and `prisma migrate dev` needs a direct
+In the shared deployment `DATABASE_URL` points at Supabase's session pooler, not a true
+direct connection, and `prisma migrate dev` needs a direct
 connection to manage its shadow database. Use `npm run prisma:push` instead whenever
 `prisma/schema.prisma` changes, it pushes the schema straight to the database with no shadow
 database involved. Fine for a project at this stage; revisit if this ever needs real migration
@@ -122,8 +106,8 @@ service owns eight tables: `companies`, `users`, `jobs`, `candidates`, `candidat
 ## Resume storage (S3)
 
 Uploaded PDFs are stored in S3, not Postgres. Needs `AWS_REGION`, `AWS_ACCESS_KEY_ID`,
-`AWS_SECRET_ACCESS_KEY`, and `S3_BUCKET_NAME` in the vault (see `secrets-vault`'s
-`vault.env.template`). The IAM user only needs `s3:PutObject` and `s3:GetObject` scoped to
+`AWS_SECRET_ACCESS_KEY`, and `S3_BUCKET_NAME` in `.env` (see the root
+`.env.example`). The IAM user only needs `s3:PutObject` and `s3:GetObject` scoped to
 that one bucket, nothing else, resumes are always read and written by exact key, never listed.
 
 ## Tests

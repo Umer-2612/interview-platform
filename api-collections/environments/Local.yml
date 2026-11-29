@@ -4,19 +4,19 @@ variables:
     value: http://localhost:4000/api/v1
     enabled: true
     secret: false
-    description: core-api's address from platform/docker-compose.yml
+    description: core-api's address from the root docker-compose.yml
 
   - name: superAdminEmail
     value: admin@example.com
     enabled: true
     secret: false
-    description: Must match SUPER_ADMIN_EMAIL in your local secrets vault
+    description: Must match SUPER_ADMIN_EMAIL in the root .env
 
   - name: superAdminPassword
     value: changeme
     enabled: true
     secret: true
-    description: Must match SUPER_ADMIN_PASSWORD in your local secrets vault
+    description: Must match SUPER_ADMIN_PASSWORD in the root .env
 
   - name: superAdminToken
     value: ''

@@ -22,31 +22,10 @@ Web app for the Interview Platform. Talks to `core-api` for authentication.
   history. Resume hyperlinks (LinkedIn, GitHub, project repos, certificate badges, ...) render
   inline on the exact resume text they're attached to, not as a separate link list.
 
-## Prerequisites
-
-- `git`
-- `docker` and `docker compose`
-- [`age`](https://github.com/FiloSottile/age) and [`direnv`](https://direnv.net):
-  `brew install age direnv`
-
-Node.js is not required on your machine, this app runs inside a container. Secrets are never
-stored in this repo: this repo's `.envrc` loads them automatically from a shared local cache
-populated by the `secrets-vault` repo, see that repo's README for how the cache gets there.
-
 ## Running this app
 
-This app is normally started as part of the whole project, see the `platform` repo's README
-for the one-command setup that runs every service together.
-
-To run just this app on its own (also needs `core-api` running separately, see its README;
-assumes you've already run `secrets-vault`'s `setup.sh` at least once):
-
-```bash
-direnv allow            # once per clone, trusts this repo's .envrc
-docker compose up --build
-```
-
-The app is available at `http://localhost:3000`.
+Start the whole stack from the repo root with `docker compose up --build`, see the
+[root README](../../README.md#quickstart). The app is available at `http://localhost:3000`.
 
 To run it without Docker (requires Node.js 20+ installed locally):
 

@@ -27,9 +27,9 @@ npm install
 npm run dev
 ```
 
-Or via the platform's `docker compose up`, see the `platform` repo's README. Inside Docker,
+Or via `docker compose up` from the repo root. Inside Docker,
 point `JUDGE0_URL` at `http://host.docker.internal:2358` to reach a Judge0 instance running
-directly on the host (see `secrets-vault`'s `vault.env.template`).
+directly on the host (the root `docker-compose.yml` does this by default).
 
 ## `POST /execute`
 
