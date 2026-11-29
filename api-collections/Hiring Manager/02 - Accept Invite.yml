@@ -1,0 +1,43 @@
+info:
+  name: Accept Invite
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/auth/set-password"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "token": "{{hmInviteToken}}",
+        "full_name": "Jane Hiring Manager",
+        "password": "{{hmPassword}}"
+      }
+  auth: none
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        if (res.status === 201) {
+          bru.setVar("hmToken", res.body.data.token);
+        }
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "201"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Accepts the invite: creates the hiring manager's account and, since this
+  invite has no company yet, creates the company atomically at the same
+  time. Also logs them in, capturing hmToken for the rest of this flow.

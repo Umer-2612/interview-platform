@@ -1,0 +1,27 @@
+info:
+  name: Resolve Invite
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{baseUrl}}/invitations/{{hmInviteToken}}"
+  auth: none
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Public, this is what an invite link resolves to before the invitee sets
+  a password: their email, role, and the company they're being invited
+  into. Run Super Admin > Invite Hiring Manager and List Invitations
+  first, to populate hmInviteToken.

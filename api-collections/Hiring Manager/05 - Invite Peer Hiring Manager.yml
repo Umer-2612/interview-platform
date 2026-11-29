@@ -1,0 +1,38 @@
+info:
+  name: Invite Peer Hiring Manager
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{baseUrl}}/invitations"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "email": "{{hmPeerEmail}}"
+      }
+  auth:
+    type: bearer
+    token: "{{hmToken}}"
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "201"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  A hiring manager invites into their own company, pending_company_name
+  isn't needed (and is ignored if sent). The invited peer would accept
+  through the same Resolve Invite / Accept Invite requests, just with
+  hmInviteToken pointed at their own invite.

@@ -1,0 +1,28 @@
+info:
+  name: Cancel Invitation
+  type: http
+  seq: 7
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/invitations/{{hmInvitationId}}"
+  auth:
+    type: bearer
+    token: "{{superAdminToken}}"
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Destructive, deletes the invite from step 04. Only run this after you're
+  done exercising the Hiring Manager flow, otherwise Accept Invite there
+  has nothing left to accept.

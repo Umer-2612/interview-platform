@@ -1,0 +1,39 @@
+info:
+  name: Invite Hiring Manager (New Company)
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{baseUrl}}/invitations"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "email": "{{hmEmail}}",
+        "pending_company_name": "{{companyName}}"
+      }
+  auth:
+    type: bearer
+    token: "{{superAdminToken}}"
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "201"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Only a super admin can invite a hiring manager to found a brand-new
+  company, pending_company_name is required. The response doesn't include
+  the invite token or id (that's only ever emailed to the invitee), run
+  List Invitations next to pick both up for the Hiring Manager flow.
