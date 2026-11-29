@@ -1,4 +1,4 @@
-# Interview Platform
+# Architecture and plan
 
 ## What we're building
 
@@ -21,63 +21,9 @@ here is a demo bundle of three separate tools, it's one product, one link, one r
 
 ## Setup
 
-### Prerequisites
-
-- `git`
-- `docker` and `docker compose`
-- [`age`](https://github.com/FiloSottile/age) and [`direnv`](https://direnv.net)
-
-`bootstrap.sh` installs `age` and `direnv` for you via Homebrew if they're missing. Node.js,
-Python, and Postgres are not required on your machine, every service runs inside a container.
-
-### Clone and bootstrap
-
-```bash
-git clone https://github.com/Umer-2612/platform.git
-cd platform
-./bootstrap.sh
-```
-
-`bootstrap.sh` clones `secrets-vault` (a separate repo holding every service's environment
-variables, encrypted) to `~/.secrets-vault`, decrypts it into a shared local cache at
-`~/.config/interview-platform/env/` (one passphrase prompt, ask the project owner for it), then
-clones every service repo into `services/<name>` and trusts each one's `.envrc`. Safe to re-run,
-already-cloned repos are skipped.
-
-### Run
-
-```bash
-docker compose up
-```
-
-`core-api` is available at `http://localhost:4000`, `web-frontend` at `http://localhost:3000`,
-`judge-service` at `http://localhost:4001`. Self-hosted Judge0 (code execution) is expected to
-already be running separately on the host, see `judge-service`'s README.
-
-### Staying up to date
-
-```bash
-./update.sh
-```
-
-Run this whenever someone has pushed. It pulls `platform` and every service, refreshes your env
-files if the secrets vault changed (it asks for the passphrase only then), and updates the running
-containers. Code changes are picked up live, so it rebuilds only when dependencies, a Dockerfile,
-the Prisma schema, the compose file or the env changed, and it applies new database migrations for
-`core-api`. A service with local changes, or checked out on another branch, is skipped with a
-warning. `./update.sh --no-docker` pulls without touching Docker.
-
-### Testing the API by hand
-
-Open `services/bruno-collection` in the [Bruno](https://www.usebruno.com) desktop app to run
-requests against `core-api` as a super admin or a hiring manager. See that repo's README for
-the run order.
-
-### Adding a collaborator
-
-Add them to the GitHub repos, and give them the `secrets-vault` passphrase directly (in person
-or over a channel you both already trust, never email or a public channel). No dashboard, no
-per-project account.
+See the [root README](../README.md#quickstart). Everything now lives in this one repo, so the
+old `bootstrap.sh`/`update.sh` multi-repo scripts and the separate secrets vault are gone;
+copy `.env.example` to `.env` instead.
 
 ---
 
@@ -120,19 +66,17 @@ convenient that'd be.
   Postgres.
 - `collab-service`: long-lived WebSocket connections.
 
-### Repos
+### Layout
 
-| Repo | Purpose |
-|---|---|
-| `platform` | Local dev bootstrap (`bootstrap.sh`), one-command updates (`update.sh`), docker-compose, this doc |
-| `core-api` | Auth, orgs, jobs, candidates, resume parsing, interview sessions and rounds |
-| `web-frontend` | The dashboard and the candidate portal |
-| `judge-service` | Proxies code execution to a self-hosted Judge0 instance |
-| `video-call-service` | LiveKit call issuance, AI voice layer for the technical round |
-| `workspace-orchestrator` | Per-session containers, powers the VSCode bug-fix round |
-| `collab-service` | Live collaborative code sync (Yjs) |
-| `secrets-vault` | One encrypted file holding every service's environment variables |
-| `bruno-collection` | Bruno requests for testing `core-api` by hand, by role |
+| Path | Purpose | Status |
+|---|---|---|
+| `apps/web` | The dashboard and the candidate portal (was `web-frontend`) | Built |
+| `services/core-api` | Auth, orgs, jobs, candidates, resume parsing, interview sessions and rounds | Built |
+| `services/judge-service` | Proxies code execution to a self-hosted Judge0 instance | Built |
+| `api-collections` | Bruno requests for testing `core-api` by hand, by role | Built |
+| `video-call-service` | LiveKit call, AI voice layer for the technical round | [Roadmap](roadmap.md) |
+| `workspace-orchestrator` | Per-session containers, powers the VSCode bug-fix round | [Roadmap](roadmap.md) |
+| `collab-service` | Live collaborative code sync (Yjs) | [Roadmap](roadmap.md) |
 
 No separate "orchestrator" service beyond `workspace-orchestrator`'s own narrow job. `core-api`
 owns session state directly at this size.
