@@ -20,7 +20,14 @@ Web app for the Interview Platform. Talks to `core-api` for authentication.
   (summary, work experience, education, skills grouped by the resume's own categories, and
   every other resume section such as projects/certificates/achievements) plus their interview
   history. Resume hyperlinks (LinkedIn, GitHub, project repos, certificate badges, ...) render
-  inline on the exact resume text they're attached to, not as a separate link list.
+  inline on the exact resume text they're attached to, not as a separate link list. When the
+  interview has a system design round, the submitted board, simulation results and AI
+  evaluation show here too.
+- `/dashboard/system-design-problems` (hiring manager): the system design problem bank, presets
+  plus the company's own problems, with create, edit and delete.
+- `/interview/[token]/system-design`: the candidate's system design round, a drag-and-drop AWS
+  board with per-component config, load simulation and AI hints. A walkthrough video lives at
+  `public/system-design-walkthrough.mp4`.
 
 ## Running this app
 

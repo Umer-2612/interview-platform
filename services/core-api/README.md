@@ -19,16 +19,23 @@ Backend service for the Interview Platform. Handles authentication and organizat
   certificate badges), labeled with the exact resume text each link is attached to. The parsed
   result lives in a separate `CandidateProfile` row.
 - Interviews: a hiring manager schedules an interview for a candidate. Scheduling creates
-  three rounds (`dsa`, `vscode`, `technical_ai`) alongside it, plus one `access_token` for the
-  whole session, the candidate's one link into the portal below. Only `dsa` is implemented so
-  far, the VSCode sandbox and AI technical rounds aren't yet.
+  three rounds (`dsa`, `vscode`, `technical_ai`) alongside it, plus a fourth `system_design`
+  round when a system design problem is picked, and one `access_token` for the whole session,
+  the candidate's one link into the portal below. `dsa` and `system_design` are implemented,
+  the VSCode sandbox and AI technical rounds aren't yet.
+- System design problems: a problem bank of global presets (`npm run seed:system-design`) and
+  each company's own problems, each with a target load (rps, read ratio, peak multiplier, data
+  size, latency and availability SLOs).
 - The candidate portal (`/portal/:token`, no auth): the one place a candidate reaches
   directly, gated only by their session's unguessable `access_token`, never a login. The `dsa`
   round assigns 2 questions at random from a global pool the first time it's opened (then keeps
   them fixed), starts a 60-minute timer once the candidate clicks "Start", grades a submission
   against each question's test cases (via judge-service, server-to-server) showing pass/fail
   counts without ever exposing the hidden test cases themselves, and locks a question once
-  it's submitted (one-shot per question, not per round).
+  it's submitted (one-shot per question, not per round). The `system_design` round autosaves
+  the candidate's AWS board, runs a deterministic load simulation against the problem's target
+  load, and on submit stores the results of all three scenarios plus an optional LLM
+  evaluation (Groq, only when `GROQ_API_KEY` is set).
 
 Two roles exist: `super_admin` (the platform owner, one account, created by a seed script or
 `POST /auth/bootstrap-admin` in development) and `hiring_manager` (created only by a super

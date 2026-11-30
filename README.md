@@ -46,9 +46,17 @@ Working:
 
 - Login, a super admin who creates hiring managers along with their companies, and role checks
 - Jobs, bulk PDF resume upload to S3, and resume parsing into a structured profile
-- Scheduling an interview, which creates the candidate's one link and three rounds
+- Scheduling an interview, which creates the candidate's one link and three rounds, plus an
+  optional fourth system design round when the hiring manager picks a problem
 - The DSA round: two random questions from a pool, a 60 minute timer, Run against Judge0,
   graded submissions, one-shot locking per question, and focus-loss reporting
+- The system design round: the candidate drags AWS components onto a board, wires them up and
+  runs a deterministic load simulation (steady, spike, AZ failure) against the problem's target
+  load. With `GROQ_API_KEY` set, an LLM adds up to 8 hints per round and grades the final
+  design; without it the simulation still runs
+- A problem bank for system design: seeded presets (`npm run seed:system-design` in
+  `services/core-api`) plus each company's own problems, and a review of the submitted board,
+  simulation results and AI evaluation on the candidate page
 - The hiring manager dashboard for jobs, candidates, companies, and team
 
 Planned (see [docs/roadmap.md](docs/roadmap.md)):
