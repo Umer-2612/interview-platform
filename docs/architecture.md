@@ -13,6 +13,9 @@ portal with three rounds:
   asked over a live voice call, responses transcribed and saved.
 - **VSCode bug-fix**: a real seeded repo with a couple of planted bugs, a browser-based VS Code
   and a live preview of the running app.
+- **System design** (optional fourth round, built): the candidate designs on an AWS component
+  board, a deterministic load model simulates it against the problem's target load, and an LLM
+  gives hints and a final grade when a Groq key is configured.
 
 The hiring manager reviews every submission and result from their dashboard afterward. Nothing
 here is a demo bundle of three separate tools, it's one product, one link, one review flow.
